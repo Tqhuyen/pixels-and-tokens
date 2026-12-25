@@ -1,0 +1,101 @@
+{
+  "hand_count": 593,
+  "medium": {
+    "every 1": {
+      "count": 595,
+      "missed": 5,
+      "extra": 7
+    },
+    "every 2": {
+      "count": 591,
+      "missed": 8,
+      "extra": 6
+    },
+    "every 3": {
+      "count": 586,
+      "missed": 12,
+      "extra": 5
+    },
+    "every 4": {
+      "count": 459,
+      "missed": 136,
+      "extra": 2
+    },
+    "every 5": {
+      "count": 209,
+      "missed": 385,
+      "extra": 1
+    },
+    "every 6": {
+      "count": 66,
+      "missed": 528,
+      "extra": 1
+    },
+    "every 10": {
+      "count": 9,
+      "missed": 584,
+      "extra": 0
+    }
+  },
+  "track_numbers": 2010,
+  "line_without_zone": 790,
+  "medium_distance_iou": {
+    "every 3": {
+      "count": 586,
+      "missed": 13,
+      "extra": 6
+    },
+    "every 5": {
+      "count": 583,
+      "missed": 16,
+      "extra": 6
+    },
+    "every 6": {
+      "count": 576,
+      "missed": 22,
+      "extra": 5
+    },
+    "every 10": {
+      "count": 418,
+      "missed": 184,
+      "extra": 9
+    }
+  },
+  "nano": {
+    "every 1": {
+      "count": 591,
+      "missed": 7,
+      "extra": 5
+    },
+    "every 2": {
+      "count": 586,
+      "missed": 12,
+      "extra": 5
+    },
+    "every 3": {
+      "count": 584,
+      "missed": 14,
+      "extra": 5
+    },
+    "every 4": {
+      "count": 460,
+      "missed": 134,
+      "extra": 1
+    },
+    "every 5": {
+      "count": 205,
+      "missed": 390,
+      "extra": 2
+    },
+    "every 6": {
+      "count": 76,
+      "missed": 517,
+      "extra": 0
+    },
+    "every 10": {
+      "count": 11,
+      "missed": 582,
+      "extra": 0
+    }
+  }
+}
