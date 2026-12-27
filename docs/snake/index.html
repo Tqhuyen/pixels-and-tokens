@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play Snake against a tiny neural network</title>
+<meta name="description" content="A neural network with 132,077 parameters that learned Snake from pixels in one hour. It runs in your browser. Same apples, same speed: can you beat it?">
+<meta property="og:title" content="Play Snake against a tiny neural network">
+<meta property="og:description" content="132,077 parameters, one hour of training, runs in your browser. Same apples, same speed: can you beat it?">
+<meta property="og:image" content="https://tqhuyen.github.io/pixels-and-tokens/snake/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2322d3ee'/><circle cx='19' cy='10' r='5' fill='white'/><circle cx='19' cy='22' r='5' fill='white'/><circle cx='21' cy='10' r='2.5' fill='%2311142b'/><circle cx='21' cy='22' r='2.5' fill='%2311142b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0d1026; --panel: #0b0e25; --wall: #6d74d6; --ink: #f8fafc; --soft: #b9c0ea; --you: #f472b6; --net: #22d3ee; --good: #4ade80; --bad: #fb7185; }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; min-height: 100dvh; background: radial-gradient(90% 70% at 50% 0%, #1a1f4d, var(--bg)); color: var(--ink); font: 700 17px/1.45 Nunito, system-ui, sans-serif; display: grid; justify-items: center; align-content: start; padding: 18px 16px 40px; }
+  h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 900; line-height: 1.12; margin: 0 0 4px; text-align: center; text-wrap: balance; }
+  p { margin: 0; color: var(--soft); text-align: center; max-width: 76ch; text-wrap: pretty; }
+  a { color: var(--net); }
+  #boards { display: flex; justify-content: center; gap: clamp(14px, 3vw, 36px); margin-top: 14px; width: min(1040px, 100%, max(560px, (100dvh - 270px) * 2)); }
+  .side { flex: 1 1 0; min-width: 0; max-width: max(280px, 100dvh - 270px); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 8px; }
+  .name { font-weight: 900; font-size: clamp(15px, 2.4vw, 22px); color: #141735; padding: 3px 14px; border-radius: 99px; background: var(--net); }
+  #you .name { background: var(--you); }
+  .score { font-weight: 900; font-size: clamp(26px, 5vw, 44px); line-height: 1; font-variant-numeric: tabular-nums; }
+  canvas { width: 100%; aspect-ratio: 1; display: block; border-radius: 7%; touch-action: none; }
+  .note { min-height: 1.5em; margin-top: 8px; font-size: 15px; color: var(--soft); text-align: center; }
+  #bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; margin-top: 12px; }
+  button { font: 900 18px Nunito, system-ui, sans-serif; color: #141735; background: var(--ink); border: 0; border-radius: 99px; padding: 11px 24px; cursor: pointer; }
+  button.main { background: var(--good); font-size: 21px; padding: 12px 34px; }
+  button[aria-pressed="true"] { background: var(--net); }
+  button:hover { filter: brightness(1.08); }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--good); outline-offset: 3px; }
+  label { display: flex; align-items: center; gap: 10px; color: var(--soft); }
+  input[type="range"] { accent-color: var(--net); width: 150px; }
+  #mind { display: flex; gap: 18px; align-items: center; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+  #see { width: 130px; border-radius: 6px; image-rendering: pixelated; }
+  #outs { display: grid; grid-template-columns: auto 190px; gap: 7px 10px; align-items: center; }
+  #outs b { font-size: 20px; line-height: 1; } #outs i { height: 15px; border-radius: 9px; background: #1a2150; overflow: hidden; display: block; } #outs i > u { display: block; height: 100%; background: var(--net); border-radius: 9px; }
+  footer { margin-top: 26px; display: grid; gap: 6px; }
+  #pad { display: none; }
+  @media (max-width: 640px) { body { font-size: 15px; } #boards { gap: 12px; } #you { flex: 1.9 1 0; } .note { font-size: 13px; } }
+</style>
+</head>
+<body>
+<h1>Can you beat a tiny AI at Snake?</h1>
+<p>It learned the game from pixels, in one hour, starting from random numbers. It runs right here in your browser. You both get the same rules and the same speed.</p>
+<div id="boards">
+  <section class="side" id="you"><div class="top"><span class="name">you</span><span class="score">0</span></div><canvas></canvas><div class="note"></div></section>
+  <section class="side" id="net"><div class="top"><span class="name">tiny AI</span><span class="score">0</span></div><canvas></canvas><div class="note">132,077 parameters</div></section>
+</div>
+<div id="bar">
+  <button class="main" id="play">Play</button>
+  <button id="watch" aria-pressed="false">Just watch the AI</button>
+  <label>speed <input type="range" id="speed" min="3" max="40" value="7" aria-label="moves per second"></label>
+</div>
+<div id="mind" hidden><canvas id="see" width="10" height="10" aria-label="the 10 by 10 picture the network sees"></canvas><div id="outs"></div></div>
+<footer>
+  <p>The small picture is everything the network sees. The bars are its four outputs. The highest one wins.</p>
+  <p>Video: <a href="https://www.youtube.com/@PixelsAndTokens">Pixels and Tokens on YouTube</a> · <a href="https://github.com/Tqhuyen/pixels-and-tokens">code and training</a></p>
+</footer>
+<script>
+"use strict";
+const N = 10, HUNGER = 100, DIR = [[0, -1], [0, 1], [-1, 0], [1, 0]]; // up, down, left, right
+const $ = (s) => document.querySelector(s), rand = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+class Game { // the same rules as in training
+  constructor(seed) { this.seed = seed; this.snake = [[4, 5], [3, 5], [2, 5]]; this.score = this.steps = this.hungry = 0; this.over = null; this.dir = 3; this.prev = null; this.apple = this.next(); }
+  next() { // apple k is the first free cell of a shuffled board that depends only on (seed, k)
+    const r = rand(this.seed * 1009 + this.score * 7919), cells = Array.from({ length: 100 }, (_, i) => i);
+    for (let i = 99; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    const taken = new Set(this.snake.map(([x, y]) => y * N + x)), c = cells.find((c) => !taken.has(c));
+    return c == null ? null : [c % N, Math.floor(c / N)];
+  }
+  step(d) {
+    if (this.over) return;
+    const [x, y] = this.snake[0], h = [x + DIR[d][0], y + DIR[d][1]];
+    this.steps++; this.dir = d;
+    if (h[0] < 0 || h[1] < 0 || h[0] >= N || h[1] >= N) { this.over = "hit the wall"; this.crash = h; return; }
+    const eat = this.apple && h[0] === this.apple[0] && h[1] === this.apple[1], body = eat ? this.snake : this.snake.slice(0, -1);
+    if (body.some(([a, b]) => a === h[0] && b === h[1])) { this.over = "bit itself"; this.crash = h; return; }
+    this.prev = this.snake; this.snake = [h, ...body]; this.hungry = eat ? 0 : this.hungry + 1; this.ate = eat;
+    if (eat) { this.score++; this.apple = this.next(); if (!this.apple) this.over = "perfect game"; } else if (this.hungry >= HUNGER) this.over = "starved: 100 moves without an apple";
+  }
+}
+
+/* ---- the network: four 3x3 convolutions with 32 filters, then two small layers ---- */
+const half = (h) => { const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023; return e === 0 ? s * f * 2 ** -24 : e === 31 ? NaN : s * (1 + f / 1024) * 2 ** (e - 15); };
+let net = null;
+async function load() {
+  const [shapes, buf] = await Promise.all([fetch("network.json").then((r) => r.json()), fetch("network.bin").then((r) => r.arrayBuffer())]), raw = new Uint16Array(buf); let i = 0; net = {};
+  for (const [name, n] of shapes) { net[name] = Float32Array.from(raw.subarray(i, i + n), half); i += n; }
+}
+function conv(x, cin, w, b, res) { // cells first, channels last
+  const cout = b.length, y = new Float32Array(100 * cout);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const o = (r * N + c) * cout; for (let k = 0; k < cout; k++) y[o + k] = b[k];
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      const R = r + i - 1, Q = c + j - 1; if (R < 0 || Q < 0 || R >= N || Q >= N) continue;
+      const p = (R * N + Q) * cin, q = (i * 3 + j) * cin * cout;
+      for (let m = 0; m < cin; m++) { const v = x[p + m]; if (v !== 0) { const z = q + m * cout; for (let k = 0; k < cout; k++) y[o + k] += v * w[z + k]; } }
+    }
+    for (let k = 0; k < cout; k++) y[o + k] = Math.max(0, y[o + k]) + (res ? x[o + k] : 0);
+  }
+  return y;
+}
+function dense(x, w, b, relu) { const n = b.length, y = Float32Array.from(b); for (let i = 0; i < x.length; i++) { const v = x[i]; if (v !== 0) for (let k = 0; k < n; k++) y[k] += v * w[i * n + k]; } if (relu) for (let k = 0; k < n; k++) y[k] = Math.max(0, y[k]); return y; }
+function picture(g) { const x = new Float32Array(300), L = g.snake.length; if (g.apple) x[(g.apple[1] * N + g.apple[0]) * 3] = 1 - 0.9 * g.hungry / HUNGER; g.snake.forEach(([a, b], i) => { x[(b * N + a) * 3 + 1] = (L - i) / L; }); x[(g.snake[0][1] * N + g.snake[0][0]) * 3 + 2] = 1; return x; }
+function think(g) {
+  let h = conv(picture(g), 3, net.c0w, net.c0b, false);
+  for (let i = 1; net[`c${i}w`]; i++) h = conv(h, net[`c${i - 1}b`].length, net[`c${i}w`], net[`c${i}b`], true);
+  const w = net.mixb.length, c = h.length / 100, flat = new Float32Array(100 * w);
+  for (let i = 0; i < 100; i++) flat.set(dense(h.subarray(i * c, (i + 1) * c), net.mixw, net.mixb, true), i * w);
+  return dense(dense(flat, net.dw, net.db, true), net.piw, net.pib, false);
+}
+
+/* ---- drawing ---- */
+const mixc = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t))})`; };
+function draw(cv, g, p, [c1, c2], now) {
+  const size = Math.round(cv.clientWidth * devicePixelRatio); if (cv.width !== size) cv.width = cv.height = size;
+  const q = cv.getContext("2d"), pad = size * 0.032, s = (size - 2 * pad) / N, mid = ([x, y]) => [(x + 0.5) * s, (y + 0.5) * s], dead = g.over && g.over !== "perfect game";
+  q.setTransform(1, 0, 0, 1, 0, 0); q.fillStyle = dead ? "#fb7185" : g.over ? "#4ade80" : "#6d74d6"; q.fillRect(0, 0, size, size); q.translate(pad, pad);
+  for (let i = 0; i < 100; i++) { q.fillStyle = (i % N + Math.floor(i / N)) % 2 ? "#32377d" : "#2b2f6e"; q.fillRect((i % N) * s, Math.floor(i / N) * s, s + 1, s + 1); }
+  if (g.apple) { const [x, y] = mid(g.apple), k = s * (1 + 0.05 * Math.sin(now / 200)); q.globalAlpha = 1 - 0.85 * g.hungry / HUNGER; q.fillStyle = "#fb5a5a"; q.beginPath(); q.arc(x, y + 0.04 * k, 0.35 * k, 0, 7); q.fill(); q.fillStyle = "#4ade80"; q.beginPath(); q.ellipse(x + 0.2 * k, y - 0.36 * k, 0.16 * k, 0.08 * k, -0.4, 0, 7); q.fill(); q.globalAlpha = 1; }
+  const S = g.snake, P = g.prev && !g.over ? g.prev : S, L = S.length, lerp = (a, b) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p], head = lerp(P[0], S[0]), tail = g.ate ? S[L - 1] : lerp(P[P.length - 1], S[L - 1]), pts = [head, ...S.slice(1), tail].map(mid);
+  if (P === S) pts.pop();
+  q.lineCap = q.lineJoin = "round";
+  for (let i = pts.length - 2; i >= 0; i--) { const u = i / Math.max(1, pts.length - 1); q.strokeStyle = dead ? mixc("#8a90a8", "#4a5068", u) : mixc(c1, c2, u * 0.85); q.lineWidth = s * (0.74 - 0.2 * u); q.beginPath(); q.moveTo(...pts[i]); q.lineTo(...pts[i + 1]); q.stroke(); }
+  q.save(); q.translate(...pts[0]); q.rotate(Math.atan2(DIR[g.dir][1], DIR[g.dir][0])); q.scale(s, s); q.fillStyle = dead ? "#8a90a8" : c1; q.beginPath(); q.roundRect(-0.42, -0.43, 0.9, 0.86, 0.4); q.fill();
+  for (const y of [-0.2, 0.2]) if (dead) { q.strokeStyle = "#1b1f3a"; q.lineWidth = 0.07; q.beginPath(); q.moveTo(0.02, y - 0.09); q.lineTo(0.2, y + 0.09); q.moveTo(0.2, y - 0.09); q.lineTo(0.02, y + 0.09); q.stroke(); } else { q.fillStyle = "#fff"; q.beginPath(); q.arc(0.11, y, 0.155, 0, 7); q.fill(); q.fillStyle = "#11142b"; q.beginPath(); q.arc(0.17, y, 0.078, 0, 7); q.fill(); }
+  q.restore();
+}
+
+/* ---- the match ---- */
+const HOW = matchMedia("(pointer: coarse)").matches ? "swipe on the board to turn" : "arrow keys or WASD";
+const ui = (id) => ({ score: $(`#${id} .score`), cv: $(`#${id} canvas`), note: $(`#${id} .note`) }), U = ui("you"), A = ui("net");
+let seed = Math.floor(Math.random() * 1e6), you = new Game(seed), ai = new Game(seed), running = false, watch = false, queue = [], last = 0, acc = 0, best = +(localStorage.snakeBest || 0), tally = [];
+const outs = $("#outs"); outs.innerHTML = ["↑", "↓", "←", "→"].map((c) => `<b>${c}</b><i><u></u></i>`).join(""); const bars = outs.querySelectorAll("u");
+function start() { seed = Math.floor(Math.random() * 1e6); you = new Game(seed); ai = new Game(seed); queue = []; acc = 0; running = true; $("#play").textContent = "Restart"; U.note.textContent = watch ? "" : HOW; }
+function turn(d) { if (watch) return; const cur = queue.length ? queue[queue.length - 1] : you.dir; if ((d ^ 1) !== cur && d !== cur && queue.length < 3) queue.push(d); }
+function tick() {
+  if (!watch && !you.over) { you.step(queue.length ? queue.shift() : you.dir); if (you.over) { best = Math.max(best, you.score); localStorage.snakeBest = best; } }
+  if (!ai.over) {
+    const o = think(ai), m = Math.max(...o), p = Array.from(o, (v) => Math.exp(v - m)), z = p.reduce((a, b) => a + b, 0), act = o.indexOf(m), px = picture(ai), im = see.createImageData(10, 10);
+    for (let i = 0; i < 100; i++) { for (let k = 0; k < 3; k++) im.data[i * 4 + k] = 255 * px[i * 3 + k]; im.data[i * 4 + 3] = 255; } see.putImageData(im, 0, 0);
+    p.forEach((v, i) => { bars[i].style.width = `${(100 * v) / z}%`; bars[i].style.background = i === act ? "var(--net)" : "#4b63b8"; });
+    ai.step(act); if (ai.over) tally.push(ai.score);
+  }
+}
+const see = $("#see").getContext("2d");
+function verdict() {
+  U.score.textContent = watch ? "" : you.score; A.score.textContent = ai.score;
+  A.note.textContent = ai.over ? `${ai.over} after ${ai.steps} moves` + (tally.length > 1 ? ` · average of ${tally.length}: ${(tally.reduce((a, b) => a + b, 0) / tally.length).toFixed(1)}` : "") : "132,077 parameters";
+  if (!watch && you.over) U.note.textContent = `${you.over} · your best: ${best}` + (ai.score > you.score ? "" : ai.over ? " · you win!" : "");
+}
+function frame(now) {
+  const rate = +$("#speed").value, dt = Math.min(0.2, (now - last) / 1000); last = now;
+  if (running && net) { acc += dt * rate; let k = 0; while (acc >= 1 && k++ < 4) { acc -= 1; tick(); } if (k >= 4) acc = 0; }
+  const p = running ? Math.min(1, acc) : 1;
+  if (!watch) draw(U.cv, you, p, ["#f472b6", "#8b2c62"], now); draw(A.cv, ai, p, ["#22d3ee", "#0b6f9c"], now); verdict();
+  if (running && ai.over && (watch || you.over)) { running = watch; if (watch) { if (!start.wait) { start.wait = 1; setTimeout(() => { start.wait = 0; if (watch) start(); }, 1400); } } else $("#play").textContent = "Play again"; }
+  requestAnimationFrame(frame);
+}
+$("#play").onclick = () => { if (watch) toggle(false); start(); $("#play").blur(); };
+function toggle(v) { watch = v; $("#watch").setAttribute("aria-pressed", v); $("#you").hidden = v; $("#speed").value = v ? 16 : 7; tally = []; }
+$("#watch").onclick = () => { toggle(!watch); start(); };
+addEventListener("keydown", (e) => { const d = { ArrowUp: 0, w: 0, ArrowDown: 1, s: 1, ArrowLeft: 2, a: 2, ArrowRight: 3, d: 3 }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (d != null) { if (e.key.startsWith("Arrow")) e.preventDefault(); if (!running && !watch) start(); turn(d); } else if ((e.key === " " || e.key === "Enter") && !running && e.target.tagName !== "BUTTON") { e.preventDefault(); start(); } });
+let touch = null;
+U.cv.addEventListener("pointerdown", (e) => { touch = [e.clientX, e.clientY]; if (!running) start(); U.cv.setPointerCapture(e.pointerId); });
+U.cv.addEventListener("pointermove", (e) => { if (!touch) return; const dx = e.clientX - touch[0], dy = e.clientY - touch[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) > 18) { turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 3 : 2) : dy > 0 ? 1 : 0); touch = [e.clientX, e.clientY]; } });
+U.cv.addEventListener("pointerup", () => { touch = null; });
+load().then(() => { $("#mind").hidden = false; }, () => { A.note.textContent = "could not load the network"; });
+U.note.textContent = HOW;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
