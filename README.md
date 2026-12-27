@@ -7,3 +7,7 @@ Code for the [Pixels and Tokens](https://www.youtube.com/@PixelsAndTokens) YouTu
 | 1. My AI scored 97%. Should I trust it? | [`01-can-you-trust-97`](01-can-you-trust-97) |
 | 2. Count cars in video: 595 vs 593 by hand | [`02-count-vehicles`](02-count-vehicles) |
 | 3. I fine-tuned an LLM. A tiny model tied it. | [`03-finetune-vs-simple`](03-finetune-vs-simple) |
+| 5. I trained two AIs to play tag. Math predicted the winner. | [`05-ai-tag`](05-ai-tag) |
+| 6. How small can an AI be and still tell a story? | [`06-tiny-storytellers`](06-tiny-storytellers) |
+| 9. I took away my AI's sense of speed. It still beat Flappy Bird. | [`09-flappy-no-speed`](09-flappy-no-speed) |
+| 10. My AI memorized every answer. Then it suddenly understood. | [`10-grokking`](10-grokking) |
