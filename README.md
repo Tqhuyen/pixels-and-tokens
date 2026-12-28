@@ -23,3 +23,4 @@ Code for the [Pixels and Tokens](https://www.youtube.com/@PixelsAndTokens) YouTu
 | 18. My AI adds 5-digit numbers perfectly. 6 digits? Zero. | [`18-addition-length`](18-addition-length) |
 | 19. My AI got 100% on every photo. It was cheating. | [`19-shortcut-square`](19-shortcut-square) |
 | 20. I changed 2 shades per pixel. My AI saw a truck instead of a car. | [`20-adversarial-frog`](20-adversarial-frog) |
+| 21. I tortured Cohere's new speech AI and Whisper. One heard words in silence. | [`21-speech-models-tortured`](21-speech-models-tortured) |
