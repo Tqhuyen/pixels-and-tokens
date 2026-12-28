@@ -10,5 +10,6 @@ Code for the [Pixels and Tokens](https://www.youtube.com/@PixelsAndTokens) YouTu
 | 5. I trained two AIs to play tag. Math predicted the winner. | [`05-ai-tag`](05-ai-tag) |
 | 6. How small can an AI be and still tell a story? | [`06-tiny-storytellers`](06-tiny-storytellers) |
 | 7. My AI broke the #1 rule of 2048. | [`07-2048-corner`](07-2048-corner) |
+| 14. Same AI, different practice partner: Connect Four. | [`14-connect4-practice-partner`](14-connect4-practice-partner) |
 | 9. I took away my AI's sense of speed. It still beat Flappy Bird. | [`09-flappy-no-speed`](09-flappy-no-speed) |
 | 10. My AI memorized every answer. Then it suddenly understood. | [`10-grokking`](10-grokking) |
