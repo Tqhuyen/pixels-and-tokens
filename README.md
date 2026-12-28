@@ -20,3 +20,4 @@ Code for the [Pixels and Tokens](https://www.youtube.com/@PixelsAndTokens) YouTu
 | 15. Two AIs drew the same digit from the same noise. | [`15-diffusion-same-noise`](15-diffusion-same-noise) |
 | 16. 8 AIs learned Snake without sharing a single game. | [`16-federated-snake`](16-federated-snake) |
 | 17. I taught my AI 5 new things. It forgot the other 5 in 20 steps. | [`17-catastrophic-forgetting`](17-catastrophic-forgetting) |
+| 18. My AI adds 5-digit numbers perfectly. 6 digits? Zero. | [`18-addition-length`](18-addition-length) |
