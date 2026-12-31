@@ -25,3 +25,4 @@ Code for the [Pixels and Tokens](https://www.youtube.com/@PixelsAndTokens) YouTu
 | 19. My AI got 100% on every photo. It was cheating. | [`19-shortcut-square`](19-shortcut-square) |
 | 20. I changed 2 shades per pixel. My AI saw a truck instead of a car. | [`20-adversarial-frog`](20-adversarial-frog) |
 | 21. I tortured Cohere's new speech AI and Whisper. One heard words in silence. | [`21-speech-models-tortured`](21-speech-models-tortured) |
+| 22. A 157K-parameter AI vs GPT-6, Claude and Gemini at Connect Four. | [`22-connect4-vs-llms`](22-connect4-vs-llms) |

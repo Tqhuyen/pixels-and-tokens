@@ -1,0 +1,66 @@
+ "anthropic/claude-sonnet-5-5@default": {
+  "n": 17,
+  "res": {
+   "loss": 9,
+   "win": 7,
+   "draw": 1
+  },
+  "side": {
+   "X": {
+    "win": 4,
+    "loss": 5
+   },
+   "O": {
+    "loss": 4,
+    "win": 3,
+    "draw": 1
+   }
+  },
+  "llm": {
+   "must_block": 24,
+   "win_chance": 7
+  },
+  "tiny": {
+   "win_chance": 8,
+   "must_block": 21,
+   "block_missed": 3
+  },
+  "cost": 5.181,
+  "moves": 166,
+  "sec": 23.3,
+  "tokens": 3060
+ },
+ "google/gemini-3.6-flash": {
+  "n": 8,
+  "res": {
+   "loss": 5,
+   "win": 2,
+   "draw": 1
+  },
+  "side": {
+   "X": {
+    "loss": 2,
+    "draw": 1,
+    "win": 1
+   },
+   "O": {
+    "loss": 3,
+    "win": 1
+   }
+  },
+  "llm": {
+   "must_block": 24,
+   "win_chance": 3,
+   "win_missed": 1
+  },
+  "tiny": {
+   "must_block": 19,
+   "win_chance": 6,
+   "block_missed": 2,
+   "win_missed": 1
+  },
+  "cost": 2.609,
+  "moves": 117,
+  "sec": 28.4,
+  "tokens": 5894
+ },
