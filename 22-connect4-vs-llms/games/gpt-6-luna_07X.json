@@ -1,0 +1,1 @@
+{"model": "openai/gpt-6-luna", "seed": 7, "llm": "X", "moves": "1535204", "over": "win", "winner": "X", "result": "win", "log": [{"ply": 4, "text": "COLUMN: 2", "col": 2, "cost": 0.0003013, "tokens_out": 557, "seconds": 5.38}, {"ply": 6, "text": "COLUMN: 4", "col": 4, "cost": 7.82e-05, "tokens_out": 110, "seconds": 1.6}], "tiny": [{"ply": 5, "value": 0.151}]}

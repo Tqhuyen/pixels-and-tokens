@@ -1,0 +1,1 @@
+{"model": "openai/gpt-6.2-sol", "seed": 7, "llm": "O", "moves": "1535240", "over": "win", "winner": "X", "result": "loss", "log": [{"ply": 5, "text": "COLUMN: 4", "col": 4, "cost": 0.00099, "tokens_out": 53, "seconds": 1.66}], "tiny": [{"ply": 4, "value": 0.363}, {"ply": 6, "value": 0.33}]}
