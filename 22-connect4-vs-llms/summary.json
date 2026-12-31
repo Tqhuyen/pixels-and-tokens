@@ -1,3 +1,4 @@
+{
  "anthropic/claude-sonnet-5-5@default": {
   "n": 17,
   "res": {
@@ -64,3 +65,100 @@
   "sec": 28.4,
   "tokens": 5894
  },
+ "openai/gpt-6-luna": {
+  "n": 20,
+  "res": {
+   "loss": 17,
+   "win": 3
+  },
+  "side": {
+   "X": {
+    "loss": 7,
+    "win": 3
+   },
+   "O": {
+    "loss": 10
+   }
+  },
+  "llm": {
+   "must_block": 28,
+   "win_chance": 4,
+   "win_missed": 1,
+   "block_missed": 4
+  },
+  "tiny": {
+   "win_chance": 21,
+   "must_block": 13,
+   "block_missed": 3,
+   "win_missed": 4
+  },
+  "cost": 0.171,
+  "moves": 138,
+  "sec": 19.0,
+  "tokens": 2425
+ },
+ "openai/gpt-6.2-sol": {
+  "n": 20,
+  "res": {
+   "loss": 11,
+   "win": 8,
+   "draw": 1
+  },
+  "side": {
+   "X": {
+    "loss": 5,
+    "win": 4,
+    "draw": 1
+   },
+   "O": {
+    "loss": 6,
+    "win": 4
+   }
+  },
+  "llm": {
+   "must_block": 38,
+   "win_chance": 8
+  },
+  "tiny": {
+   "must_block": 31,
+   "win_chance": 13,
+   "win_missed": 2,
+   "block_missed": 5
+  },
+  "cost": 2.519,
+  "moves": 204,
+  "sec": 15.3,
+  "tokens": 1184
+ },
+ "openai/gpt-6.3-astra": {
+  "n": 20,
+  "res": {
+   "loss": 12,
+   "win": 8
+  },
+  "side": {
+   "X": {
+    "win": 4,
+    "loss": 6
+   },
+   "O": {
+    "loss": 6,
+    "win": 4
+   }
+  },
+  "llm": {
+   "must_block": 35,
+   "win_chance": 8,
+   "block_missed": 1
+  },
+  "tiny": {
+   "must_block": 30,
+   "win_chance": 12,
+   "block_missed": 5
+  },
+  "cost": 5.715,
+  "moves": 195,
+  "sec": 22.1,
+  "tokens": 682
+ }
+}
